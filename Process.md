@@ -108,17 +108,18 @@ So I have to overcome a few issues that may cause me to either run long or not f
 * Install RabbitMQ (or set up a Docker container with it)
 * A lot of the work I've done involved working in already existing Spring Boot systems - I'm investigating how to spin up a new one and get this going
 * As I mentioned, I'm strongest in PHP, so Java is just a matter of learning syntax (and getting used to Spring's annotations - coding via comment is still new to me and it's weird to get used to)
+* I'm not familiar with Montebank for setting up mocks for API calls - I'd normally write out the mock myself which I'd inject via the constructor of the class using this info, but Montebank is probably a better solution that I'm looking forward to learning.
 
 I have a feeling that I'm going to run out of time - hence why I'm going to extra mile of documenting all of this.  I know that I can demonstrate the qualities needed to accomplish the job as well as show off the beginnings of my solution.  I hope it's enough to impress.  If given a few days, I could finish it all out, but I'm purposely time-boxing myself for 5 hours (plus the local environment setup time that I mentioned above - didn't count that towards it).
 
 ## Tasking
 
-1. Design layers as I expect them to look in Spring Boot app (SBA)
+1. [[Design]] layers as I expect them to look in Spring Boot app (SBA)
 1. Set up base Spring Boot instance
 1. Set up route
 1. Set up validation of inputs into route
 1. Write layer code
-1. Set up JIRA call
+1. Set up the JIRA call
 1. Write translator for response from JIRA call
 1. Implement parser
 1. Write testing

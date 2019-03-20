@@ -95,3 +95,32 @@ I went over the specifications to pull out specific inputs, outputs and config s
 The concept is relatively straight-forward - only 2 inputs, but has two different sources of output (to the GET call and to RabbitMQ).  If I was designing this from the ground-up, I'd also include some sort of DB interaction in order to track things like history (for debugging and for future reference).  However, now that I think about it a little more, I bet the same thing could be accomplished by adding another part to the worker watching the queue that this app is exposing the total points information to.  That worker would include the capability to expose this information to a different microservice that, I imagine, would track these kind of logs in a unified manner.  But that's getting ahead of myself (and this exercise...for now).
 
 I'd probably discuss this with teammates/project managers to determine if that's being handled and make it a suggestion for a future project/tech debt ticket.
+
+Also, I'd probably implement some sort of security (like JWTs to track users/permissions and a login route to grant those JWTs to authenticated users), but that's specifically outside the scope of the exercise too.  I implemented a version of JWTs in Laravel in my other code example (the amazing_sample repo) which is developed in PHP/Laravel.
+
+## My Current Challenges
+
+So I have to overcome a few issues that may cause me to either run long or not finish it the way I want:
+* I had to install Java on my home developer laptop - it's set up for PHP (via Vagrant).  I have Java installed now locally and I'm working to set up Spring Boot via Docker container, which leads me to ...
+* I had to install Docker.  I'm used to using Vagrant for my virtualization, but this wasn't too bad.  Have it installed now locally and ready to use.
+* Install Gradle/Maven - finished that too on my local machine
+* Set up VS Code for Java/Gradle/Maven.  Finished
+* Install RabbitMQ (or set up a Docker container with it)
+* A lot of the work I've done involved working in already existing Spring Boot systems - I'm investigating how to spin up a new one and get this going
+* As I mentioned, I'm strongest in PHP, so Java is just a matter of learning syntax (and getting used to Spring's annotations - coding via comment is still new to me and it's weird to get used to)
+
+I have a feeling that I'm going to run out of time - hence why I'm going to extra mile of documenting all of this.  I know that I can demonstrate the qualities needed to accomplish the job as well as show off the beginnings of my solution.  I hope it's enough to impress.  If given a few days, I could finish it all out, but I'm purposely time-boxing myself for 5 hours (plus the local environment setup time that I mentioned above - didn't count that towards it).
+
+## Tasking
+
+1. Design layers as I expect them to look in Spring Boot app (SBA)
+1. Set up base Spring Boot instance
+1. Set up route
+1. Set up validation of inputs into route
+1. Write layer code
+1. Set up JIRA call
+1. Write translator for response from JIRA call
+1. Implement parser
+1. Write testing
+
+Normally, after designing the classes that will be used and coming up with a scaffold for each, I'd write a test for each risky component of these classes first to provide a baseline for Definition of Done, but I don't have the time for that here.  In my experience, documentation and testing are the first to suffer when faced with close deadlines.

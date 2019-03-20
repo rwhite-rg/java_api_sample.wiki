@@ -1,6 +1,6 @@
 # Synopsis
 
-This article is designed to illustrate the design process that I'm using to complete this exercise.  It's meant to provide insight into the thought process I use to attack a problem like this.
+This article is designed to illustrate the design process that I'm using to complete this exercise.  It's meant to provide insight into the thought process I use to attack a problem like this.  I don't usually go into this much detail, but I'm doing this to provide a better experience for someone who may seek to interview me (or is interviewing me now!).  I do keep a rigorous set of notes on the development process for each ticket, though.
 
 # Summary
 

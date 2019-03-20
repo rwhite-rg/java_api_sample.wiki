@@ -42,4 +42,56 @@ Response from the API should be something like:
 }
 `
 
-TO BE CONTONDERED
+I went over the specifications to pull out specific inputs, outputs and config settings:
+* Inputs
+    * /api/issue/sum endpoint
+        * query
+            * query params being passed into the JIRA API to get the ticketing information expected
+        * name
+            * name param used to pass to the SQS queue to identify it
+    * <Jira Base URL>/rest/api/2/search?q={search_query}
+        * q
+            * query params passed into sum endpoint for JIRA REST call
+* Outputs
+    * From JIRA API
+        * JSON array of objects, example:
+
+`
+[{
+    "issueKey": "TEST-1",
+    "fields": {
+        "storyPoints": 1
+    }
+},{
+    "issueKey": "TEST-2",
+    "fields": {
+        "storyPoints": 2
+    }
+}]
+`
+
+    * To SQS
+        * JSON object, example:
+
+`
+{
+    "name": "<descriptive name, from 'name' param in sum endpoint>",
+    "totalPoints": "<total of storyPoints received from the JIRA REST call>"
+}
+`
+
+    * From Spring Boot app endpoint
+        * as described above:
+
+`
+{
+    "result": "success|failure"
+    "message": "Success! | [exception message]"
+}
+`
+
+## Potential future for this code
+
+The concept is relatively straight-forward - only 2 inputs, but has two different sources of output (to the GET call and to RabbitMQ).  If I was designing this from the ground-up, I'd also include some sort of DB interaction in order to track things like history (for debugging and for future reference).  However, now that I think about it a little more, I bet the same thing could be accomplished by adding another part to the worker watching the queue that this app is exposing the total points information to.  That worker would include the capability to expose this information to a different microservice that, I imagine, would track these kind of logs in a unified manner.  But that's getting ahead of myself (and this exercise...for now).
+
+I'd probably discuss this with teammates/project managers to determine if that's being handled and make it a suggestion for a future project/tech debt ticket.

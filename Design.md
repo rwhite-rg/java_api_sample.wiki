@@ -26,6 +26,16 @@ I'd define Repositories via interface:
 
 RepositoryInterface
 
-...and implement that interface to ....
+..to allow for an inversion of control pattern.  Then using @Autowired and @Qualifier, we can inject the Repositories into the Controller for use there.
 
-TO BE CONTONDERED
+## Formatter
+
+I'd separate the formatting into its own class and inject that within the repos where they're needed.  We can then use separate types of formatters when needed in each repository.  We can switch between them using @Configuration objects.
+
+Once again, we can use an interface:
+FormatterInterface
+
+...to use the inversion of control pattern, using a public method format() which would be common among all of the implementations.
+
+Here's a quick photo of a sketch that I made illustrating a lot of these ideas (although the IoC pattern stuff isn't illustrated well because I was still thinking it up when I was doing this first draft).
+

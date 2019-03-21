@@ -39,3 +39,4 @@ FormatterInterface
 
 Here's a quick photo of a sketch that I made illustrating a lot of these ideas (although the IoC pattern stuff isn't illustrated well because I was still thinking it up when I was doing this first draft).
 
+[[/images/class_structure_jira_api.jpg|Class Structure For Jira API access]]
